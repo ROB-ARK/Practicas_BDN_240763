@@ -1,0 +1,35 @@
+
+/*CREACION DE USUARIOS REMOTOS*/
+CREATE USER 'hector.morales'@'%' IDENTIFIED BY '240763';
+CREATE USER 'marco.ramirez'@'%' IDENTIFIED BY 'qwerty123';
+CREATE USER 'yuliana.mendoza'@'%' IDENTIFIED BY '240808';
+CREATE USER 'oscar.sampayo'@'%' IDENTIFIED BY '240428';
+/* ASIGNACION DE PRIVILEGIOS DEL SUPER USUARIO - IMPORTANTE : SOLO UESTEDES*/
+GRANT ALL PRIVILEGES ON *.* TO 'hector.morales'@'%' WITH GRANT OPTION;
+
+/*CREACION DE ROLES PARA LOS USUARIOS DE LA PLATAFORMA DE ECOMMERCE */
+CREATE ROLE 'admin';
+CREATE ROLE 'seller';
+CREATE ROLE 'buyer';
+CREATE ROLE 'common_user';
+CREATE ROLE 'user_not_registered';
+CREATE ROLE 'support';
+
+/*ASIGNAR LOS PRIVILEGIOS A LOS ROLES CREADOS */
+GRANT ALL PRIVILEGES ON db_test.* To 'admin';
+-- SUPORT
+GRANT SELECT, INSERT, UPDATE ON db_test.tb_users TO 'support';
+/*ASIGNAR EL ROL AL USUARIO */
+GRANT 'admin' TO 'marco.ramirez'@'%';
+GRANT 'support' TO 'yuliana.mendoza'@'%';
+
+/*VERIFICAR LOS usuarios remotos creados en el servidor*/
+SELECT user,host FROM mysql.user WHERE host="%";
+/*VERIFICAR LOS ROLES ASIGNADOS A LOS USUARIOS REMOTOS CREADOS EN EL SERVIDOR*/
+SELECT
+	FROM_USER AS Rol,
+    FROM_HOST AS Host_Rol,
+    TO_USER AS Usuario,
+    TO_HOST AS Host_Usuario
+FROM mysql.role_edges
+ORDER BY FROM_USER, TO_USER;
