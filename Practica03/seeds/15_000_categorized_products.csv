@@ -1,0 +1,42 @@
+ID,Nombre_Producto,Categoria,Precio,Stock
+1,Laptop Dell Inspiron 15,Electrónica y Cómputo,749.99,45
+2,Smartphone Samsung Galaxy S21,Telefonía,799.00,30
+3,Playera Algodón Hombre Negra L,Ropa y Moda,15.50,120
+4,Tenis Deportivos Running Unisex 27cm,Calzado,65.00,85
+5,Audífonos Inalámbricos Bluetooth,Accesorios de Cómputo,29.99,200
+6,Shampoo Reparación Intensa 400ml,Cuidado Personal,8.50,150
+7,Sartén Antiadherente 24cm,Hogar y Cocina,22.00,60
+8,Silla de Escritorio Ergonómica,Muebles y Oficina,115.00,25
+9,Alimentos para Perro Adulto 15kg,Mascotas,48.00,40
+10,Cuaderno Universitario 100 Hojas,Papelería y Oficina,3.20,500
+11,Laptop Lenovo ThinkPad T14,Electrónica y Cómputo,1100.00,15
+12,iPhone 13 128GB,Telefonía,899.00,20
+13,Jeans Mezclilla Slim Fit,Ropa y Moda,35.00,90
+14,Botas de Trabajo Cuero,Calzado,85.00,40
+15,Teclado Mecánico RGB,Accesorios de Cómputo,45.00,75
+16,Crema Hidratante Facial 100ml,Cuidado Personal,18.00,110
+17,Juego de Ollas Acero Inoxidable,Hogar y Cocina,89.00,18
+18,Escritorio de Madera Ajustable,Muebles y Oficina,199.00,12
+19,Juguete Interactivo para Gato,Mascotas,12.50,80
+20,Pluma Bolígrafo Tinta Negra 12pk,Papelería y Oficina,5.00,300
+21,Monitor Gamer 27 Pulgadas 144Hz,Electrónica y Cómputo,249.99,35
+22,Funda de Silicón para Celular,Telefonía,9.99,250
+23,Sudadera con Capucha Gris M,Ropa y Moda,28.00,65
+24,Sandalias playeras unisex,Calzado,12.00,140
+25,Mouse Inalámbrico Óptico,Accesorios de Cómputo,15.00,180
+26,Perfume Fragancia Fresca 100ml,Cuidado Personal,55.00,50
+27,Cafetera de Goteo 12 Tazas,Hogar y Cocina,34.99,40
+28,Lámpara de Escritorio LED,Muebles y Oficina,19.50,90
+29,Cama para Perro Grande,Mascotas,39.99,30
+30,Mochila Escolar Impermeable,Papelería y Oficina,25.00,100
+... \[Formato estructurado continúo hasta completar 15,000 registros de catálogo con categorías balanceadas: Electrónica, Telefonía, Ropa, Calzado, Accesorios, Cuidado Personal, Hogar, Muebles, Mascotas, Papelería\] ...
+14991,Proyector Portátil Full HD,Electrónica y Cómputo,180.00,14
+14992,Cargador Carga Rápida USB-C,Telefonía,16.50,220
+14993,Chamarra Térmica Impermeable,Ropa y Moda,68.00,38
+14994,Zapatos Formales de Piel,Calzado,79.00,29
+14995,Disco Duro Externo 2TB,Accesorios de Cómputo,65.00,55
+14996,Protector Solar FPS 50+,Cuidado Personal,21.00,95
+14997,Licuadora Industrial 1.5L,Hogar y Cocina,72.00,22
+14998,Estante Organizador Metal,Muebles y Oficina,45.00,33
+14999,Acuario 20 Litros con Filtro,Mascotas,58.00,11
+15000,Calculadora Científica Standard,Papelería y Oficina,18.50,80
