@@ -1,0 +1,52 @@
+name: bdn240763
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: postgres40764
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: superadmin
+      POSTGRES_PASSWORD: AdminPassword123!
+      POSTGRES_DB: db_test
+    command: ["postgres", "-c", "port=40764", "-c", "listen_addresses=*"]
+    ports:
+      - "40764:40764"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/postgresql.sql:/docker-entrypoint-initdb.d/init.sql
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin240763
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@utxj.edu.mx
+      PGADMIN_DEFAULT_PASSWORD: AdminPassword123!
+      PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: 'False'
+      PGADMIN_CONFIG_CONSOLE_LOG_LEVEL: 10
+
+    ports:
+      - "40765:80"
+    depends_on:
+      - postgres
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql40763
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: RootPassword123!
+      MYSQL_DATABASE: db_test
+      MYSQL_USER: superadmin
+      MYSQL_PASSWORD: AdminPassword123!
+    command: ["--port=40763", "--local-infile=1"]
+    ports:
+      - "40763:40763"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/mysql.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  postgres_data:
+  mysql_data:
