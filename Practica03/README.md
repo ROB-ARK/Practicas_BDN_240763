@@ -92,13 +92,13 @@ db_test (Esquema Principal)
 ```
 
 ### Visualización del Diagrama ER:
-La herramienta web adjunta (`diccionario_datos_db_test_corregido.html`) incluye un módulo interactivo que genera las tarjetas del **Diagrama Físico ER** para cada uno de los 51 objetos de la base de datos, mostrando sus claves primarias (`PK`), claves foráneas (`FK`), claves únicas (`UK`) y campos nulos.
+La herramienta web adjunta (`diccionario_datos_db_test.html`) incluye un módulo interactivo que genera las tarjetas del **Diagrama Físico ER** para cada uno de los 51 objetos de la base de datos, mostrando sus claves primarias (`PK`), claves foráneas (`FK`), claves únicas (`UK`) y campos nulos.
 
 ---
 
 ## 💻 6. Instrucciones de Uso del Diccionario Interactivo
 
-1. Abre el archivo `diccionario_datos_db_test_corregido.html` en cualquier navegador web moderno (Chrome, Firefox, Edge).
+1. Abre el archivo `diccionario_datos_db_test.html` en cualquier navegador web moderno (Chrome, Firefox, Edge).
 2. Utiliza el **buscador lateral** para filtrar entre las 25 tablas y 26 vistas.
 3. Haz clic en la pestaña **"Triggers Auditados"** para revisar la sintaxis SQL de los eventos `INSERT`, `UPDATE` y `DELETE`.
 4. Selecciona el botón **"Diagrama ER (51 Objetos)"** en la barra superior para explorar la representación gráfica de todas las tarjetas del modelo.
