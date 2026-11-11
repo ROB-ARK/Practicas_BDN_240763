@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>db_test - Diccionario de Base de Datos Completo (Corregido)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --bg-sidebar: #111827;
+            --bg-card: #1f2937;
+            --accent-purple: #6366f1;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --badge-pk: #f59e0b;
+            --badge-fk: #3b82f6;
+            --badge-uk: #a855f7;
+            --badge-view: #10b981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        header {
+            height: 60px; background: #111827; border-bottom: 1px solid #1f2937;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 20px;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 15px; }
+        .db-logo {
+            width: 36px; height: 36px; background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; color: #818cf8; font-size: 18px;
+        }
+
+        .db-title h1 { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .db-title .tag-mysql { background: rgba(16, 185, 129, 0.15); color: #10b981; font-size: 11px; padding: 2px 8px; border-radius: 12px; font-weight: 600; }
+        .db-title p { font-size: 12px; color: var(--text-muted); }
+
+        .header-stats { display: flex; gap: 12px; }
+        .stat-pill {
+            background: #1f2937; padding: 6px 14px; border-radius: 8px;
+            font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px;
+            border: 1px solid #374151;
+        }
+        .stat-pill strong { color: var(--text-main); }
+
+        .header-nav { display: flex; background: #1f2937; padding: 4px; border-radius: 8px; gap: 4px; }
+        .header-nav-btn {
+            background: transparent; border: none; color: var(--text-muted);
+            padding: 6px 14px; font-size: 13px; font-weight: 600; border-radius: 6px;
+            cursor: pointer; display: flex; align-items: center; gap: 6px;
+        }
+        .header-nav-btn.active { background: var(--accent-purple); color: white; }
+
+        .app-body { display: flex; flex: 1; height: calc(100vh - 60px); overflow: hidden; }
+
+        aside {
+            width: 290px; background: var(--bg-sidebar); border-right: 1px solid #1f2937;
+            display: flex; flex-direction: column; padding: 15px;
+        }
+
+        .search-sidebar { position: relative; margin-bottom: 12px; }
+        .search-sidebar i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 13px; }
+        .search-sidebar input {
+            width: 100%; background: #1f2937; border: 1px solid #374151;
+            padding: 8px 12px 8px 34px; border-radius: 6px; color: white; font-size: 12.5px; outline: none;
+        }
+
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; padding: 0 4px; }
+        .sidebar-header span { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+
+        .table-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+        .table-item {
+            padding: 8px 12px; border-radius: 6px; font-size: 12px; color: var(--text-muted);
+            cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .table-item:hover { background: rgba(255,255,255,0.05); color: var(--text-main); }
+        .table-item.active {
+            background: rgba(99, 102, 241, 0.15); color: #a5b4fc; font-weight: 600; border-left: 3px solid var(--accent-purple);
+        }
+        .table-item .cols-count { font-size: 10px; background: #1f2937; padding: 2px 6px; border-radius: 4px; border: 1px solid #374151; }
+
+        main { flex: 1; padding: 20px 25px; overflow-y: auto; background: var(--bg-dark); display: flex; flex-direction: column; }
+        .table-header-detail {
+            background: var(--bg-card); border: 1px solid #374151; padding: 18px 22px;
+            border-radius: 10px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .table-title-box h2 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; color: white; font-family: 'JetBrains Mono', monospace; }
+        .table-title-box .engine-tag { font-size: 11px; background: #374151; padding: 3px 8px; border-radius: 4px; color: #9ca3af; }
+        .table-title-box .view-tag { font-size: 11px; background: rgba(16, 185, 129, 0.2); border: 1px solid rgba(16, 185, 129, 0.4); padding: 3px 8px; border-radius: 4px; color: #34d399; }
+        .table-title-box p { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+        .content-subtabs { display: flex; background: #111827; padding: 4px; border-radius: 8px; gap: 4px; }
+        .subtab-btn {
+            background: transparent; border: none; color: var(--text-muted); padding: 8px 14px;
+            font-size: 12px; font-weight: 600; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+        }
+        .subtab-btn.active { background: var(--accent-purple); color: white; }
+
+        .table-container-card { background: var(--bg-card); border: 1px solid #374151; border-radius: 10px; overflow: hidden; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        th { background: #111827; color: var(--text-muted); padding: 14px 18px; font-weight: 700; text-transform: uppercase; font-size: 11px; border-bottom: 1px solid #374151; }
+        td { padding: 12px 18px; border-bottom: 1px solid rgba(55, 65, 81, 0.5); color: var(--text-main); }
+        tr:hover td { background: rgba(255, 255, 255, 0.02); }
+
+        .col-name { font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
+        .type-tag { font-family: 'JetBrains Mono', monospace; color: #60a5fa; font-size: 12px; }
+        .badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+        .badge-pk { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+        .badge-fk { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+        .badge-uk { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); }
+        .badge-view { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+        .txt-yes { color: #34d399; font-weight: 600; font-size: 11px; }
+        .txt-no { color: #9ca3af; font-size: 11px; }
+
+        .sql-box {
+            font-family: 'JetBrains Mono', monospace; background: #0b0f19; padding: 12px 16px;
+            border-radius: 6px; font-size: 11.5px; color: #a7f3d0; border: 1px solid #1f2937; white-space: pre-wrap;
+        }
+
+        #erd-view-wrapper {
+            display: none; flex: 1; background: #090d16; border: 1px solid #374151;
+            border-radius: 10px; flex-direction: column; overflow: hidden; position: relative;
+        }
+        .erd-toolbar {
+            padding: 12px 20px; background: #111827; border-bottom: 1px solid #374151;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        #erd-canvas-container {
+            flex: 1; overflow: auto; padding: 30px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: center;
+        }
+        .erd-card {
+            background: #1e293b; border: 1px solid #334155; border-radius: 8px; width: 280px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.5);
+        }
+        .erd-card-header {
+            background: #0f172a; padding: 10px 14px; font-weight: 700; font-size: 13px; color: #38bdf8;
+            border-bottom: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .erd-card-body { padding: 8px 0; }
+        .erd-row { padding: 4px 14px; display: flex; justify-content: space-between; font-size: 11.5px; border-bottom: 1px dashed rgba(255,255,255,0.05); }
+        .erd-row:last-child { border-bottom: none; }
+        .erd-col-name { font-family: 'JetBrains Mono', monospace; color: #e2e8f0; }
+        .erd-col-type { font-family: 'JetBrains Mono', monospace; color: #94a3b8; font-size: 10.5px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="db-logo"><i class="fa-solid fa-database"></i></div>
+            <div class="db-title">
+                <h1>db_test <span class="tag-mysql">MySQL 8.0</span></h1>
+                <p>Esquema Completo (25 Tablas + 26 Vistas Corregidas)</p>
+            </div>
+        </div>
+
+        <div class="header-stats">
+            <div class="stat-pill"><i class="fa-solid fa-table"></i> Tablas: <strong id="stat-t">25</strong></div>
+            <div class="stat-pill"><i class="fa-solid fa-eye"></i> Vistas: <strong id="stat-v">26</strong></div>
+            <div class="stat-pill"><i class="fa-solid fa-bolt"></i> Triggers: <strong id="stat-tr">72</strong></div>
+            <div class="stat-pill"><i class="fa-solid fa-key"></i> Columnas: <strong id="stat-cols">138</strong></div>
+        </div>
+
+        <div class="header-nav">
+            <button class="header-nav-btn active" id="btn-mode-dict" onclick="setMainView('dict')">
+                <i class="fa-solid fa-table-list"></i> Diccionario
+            </button>
+            <button class="header-nav-btn" id="btn-mode-erd" onclick="setMainView('erd')">
+                <i class="fa-solid fa-diagram-project"></i> Diagrama ER (51 Objetos)
+            </button>
+        </div>
+    </header>
+
+    <div class="app-body">
+        <aside id="sidebar">
+            <div class="search-sidebar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchTableInput" placeholder="Buscar tabla o vista..." oninput="filterSidebar()">
+            </div>
+            <div class="sidebar-header">
+                <span>Objetos (Tablas y Vistas)</span>
+                <span id="sidebar-count">51</span>
+            </div>
+            <div class="table-list" id="tableListContainer"></div>
+        </aside>
+
+        <main id="dict-view">
+            <div class="table-header-detail">
+                <div class="table-title-box">
+                    <h2 id="active-table-name">tb_users <span class="engine-tag">InnoDB</span></h2>
+                    <p id="active-table-desc">Cargando detalles del objeto seleccionado...</p>
+                </div>
+                <div class="content-subtabs">
+                    <button class="subtab-btn active" id="btn-sub-struct" onclick="setSubView('struct')">
+                        <i class="fa-solid fa-list-check"></i> Estructura / Diccionario
+                    </button>
+                    <button class="subtab-btn" id="btn-sub-trig" onclick="setSubView('trig')">
+                        <i class="fa-solid fa-bolt"></i> <span id="trig-tab-label">Triggers Auditados (3)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container-card" id="subview-struct">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Columna</th>
+                            <th>Tipo de Dato</th>
+                            <th>Claves</th>
+                            <th>Nullable</th>
+                            <th>Por Defecto</th>
+                            <th>AutoInc</th>
+                            <th>Descripción / Llave Referenciada</th>
+                        </tr>
+                    </thead>
+                    <tbody id="columnsTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="table-container-card" id="subview-trig" style="display:none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th id="th-trig-col1">Nombre Trigger</th>
+                            <th id="th-trig-col2">Momento</th>
+                            <th id="th-trig-col3">Evento</th>
+                            <th id="th-trig-col4">Código Ejecutado (Action Statement)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="triggersTableBody"></tbody>
+                </table>
+            </div>
+        </main>
+
+        <div id="erd-view-wrapper">
+            <div class="erd-toolbar">
+                <span style="font-size:13px; color:#9ca3af;"><i class="fa-solid fa-info-circle"></i> Diagrama de Tarjetas Entidad-Relación para los 51 objetos de <code>db_test</code>.</span>
+            </div>
+            <div id="erd-canvas-container"></div>
+        </div>
+    </div>
+
+<script>
+const dbData = {"tb_addresses": {"type": "TABLE", "desc": "Tabla de entidad tb_addresses del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Dirección ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "street", "type": "TEXT", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Calle y número"}, {"name": "city", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Ciudad"}, {"name": "state", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Estado"}, {"name": "zip_code", "type": "VARCHAR(10)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Código Postal"}, {"name": "country", "type": "VARCHAR(50)", "key": "", "null": "YES", "default": "Mexico", "auto": "NO", "desc": "País"}]}, "tb_audit_logins": {"type": "TABLE", "desc": "Tabla de entidad tb_audit_logins del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "ID de auditoría"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "login_time", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha de inicio de sesión"}, {"name": "ip_address", "type": "VARCHAR(45)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Dirección IP"}]}, "tb_cart_items": {"type": "TABLE", "desc": "Tabla de entidad tb_cart_items del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Ítem ID"}, {"name": "cart_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_carts.id"}, {"name": "product_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_products.ID"}, {"name": "quantity", "type": "INT", "key": "", "null": "NO", "default": "1", "auto": "NO", "desc": "Cantidad"}, {"name": "unit_price", "type": "DECIMAL(10,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Precio unitario"}]}, "tb_carts": {"type": "TABLE", "desc": "Tabla de entidad tb_carts del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Carrito ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "created_at", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha de creación"}, {"name": "status", "type": "BIT(1)", "key": "", "null": "YES", "default": "b'1'", "auto": "NO", "desc": "Estado activo"}]}, "tb_categories": {"type": "TABLE", "desc": "Tabla de entidad tb_categories del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Categoría ID"}, {"name": "name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Nombre categoría"}, {"name": "description", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Descripción"}, {"name": "status", "type": "BIT(1)", "key": "", "null": "YES", "default": "b'1'", "auto": "NO", "desc": "Estado activo"}]}, "tb_coupons": {"type": "TABLE", "desc": "Tabla de entidad tb_coupons del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Cupón ID"}, {"name": "code", "type": "VARCHAR(30)", "key": "UK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Código promocional"}, {"name": "discount_percent", "type": "DECIMAL(5,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Porcentaje de descuento"}, {"name": "valid_until", "type": "DATETIME", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Vigencia"}, {"name": "status", "type": "BIT(1)", "key": "", "null": "YES", "default": "b'1'", "auto": "NO", "desc": "Estado activo"}]}, "tb_discounts": {"type": "TABLE", "desc": "Tabla de entidad tb_discounts del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Descuento ID"}, {"name": "product_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_products.ID"}, {"name": "discount_percentage", "type": "DECIMAL(5,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Porcentaje descuento"}, {"name": "start_date", "type": "DATETIME", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Fecha inicio"}, {"name": "end_date", "type": "DATETIME", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Fecha fin"}]}, "tb_inventory_movements": {"type": "TABLE", "desc": "Tabla de entidad tb_inventory_movements del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Movimiento ID"}, {"name": "product_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_products.ID"}, {"name": "type", "type": "VARCHAR(10)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Tipo movimiento (IN/OUT)"}, {"name": "quantity", "type": "INT", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Cantidad ajustada"}, {"name": "reason", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Motivo"}, {"name": "movement_date", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha movimiento"}]}, "tb_logs": {"type": "TABLE", "desc": "Tabla de entidad tb_logs del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Log ID"}, {"name": "table_name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Tabla auditada"}, {"name": "operation_type", "type": "ENUM('INSERT','UPDATE','DELETE')", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Operación"}, {"name": "user_connection", "type": "VARCHAR(100)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Usuario conexión"}, {"name": "description", "type": "TEXT", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Detalle auditado"}, {"name": "operation_date", "type": "TIMESTAMP", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha log"}, {"name": "status", "type": "VARCHAR(20)", "key": "", "null": "YES", "default": "SUCCESS", "auto": "NO", "desc": "Resultado auditado"}]}, "tb_notifications": {"type": "TABLE", "desc": "Tabla de entidad tb_notifications del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Notificación ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "title", "type": "VARCHAR(100)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Título"}, {"name": "message", "type": "TEXT", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Mensaje"}, {"name": "is_read", "type": "BIT(1)", "key": "", "null": "YES", "default": "b'0'", "auto": "NO", "desc": "Estado de lectura"}, {"name": "created_at", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha envío"}]}, "tb_order_coupons": {"type": "TABLE", "desc": "Tabla de entidad tb_order_coupons del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "ID cupón orden"}, {"name": "order_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_orders.id"}, {"name": "coupon_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_coupons.id"}]}, "tb_order_details": {"type": "TABLE", "desc": "Tabla de entidad tb_order_details del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Detalle ID"}, {"name": "order_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_orders.id"}, {"name": "product_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_products.ID"}, {"name": "quantity", "type": "INT", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Cantidad comprada"}, {"name": "unit_price", "type": "DECIMAL(10,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Precio histórico"}]}, "tb_orders": {"type": "TABLE", "desc": "Tabla de entidad tb_orders del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Orden ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "address_id", "type": "INT", "key": "FK", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_addresses.id"}, {"name": "total_amount", "type": "DECIMAL(10,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Monto total"}, {"name": "status", "type": "VARCHAR(20)", "key": "", "null": "YES", "default": "pending", "auto": "NO", "desc": "Estado orden"}, {"name": "created_at", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha creación"}]}, "tb_payment_methods": {"type": "TABLE", "desc": "Tabla de entidad tb_payment_methods del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Método pago ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "type", "type": "VARCHAR(30)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Tipo método"}, {"name": "provider", "type": "VARCHAR(50)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Proveedor"}, {"name": "account_number", "type": "VARCHAR(50)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Número cuenta/tarjeta"}]}, "tb_payments": {"type": "TABLE", "desc": "Tabla de entidad tb_payments del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Pago ID"}, {"name": "order_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_orders.id"}, {"name": "payment_method_id", "type": "INT", "key": "FK", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_payment_methods.id"}, {"name": "amount", "type": "DECIMAL(10,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Monto cobrado"}, {"name": "payment_date", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha de pago"}, {"name": "status", "type": "VARCHAR(20)", "key": "", "null": "YES", "default": "completed", "auto": "NO", "desc": "Estado del pago"}]}, "tb_people": {"type": "TABLE", "desc": "Tabla de entidad tb_people del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Persona ID"}, {"name": "user_id", "type": "INT", "key": "UK", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "first_name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Nombre(s)"}, {"name": "last_name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Apellido(s)"}, {"name": "gender", "type": "CHAR(1)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Género"}, {"name": "country", "type": "VARCHAR(50)", "key": "", "null": "YES", "default": "Mexico", "auto": "NO", "desc": "País"}, {"name": "birth_date", "type": "DATE", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Fecha nacimiento"}, {"name": "phone", "type": "VARCHAR(20)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Teléfono contacto"}]}, "tb_products": {"type": "TABLE", "desc": "Tabla de entidad tb_products del esquema db_test.", "columns": [{"name": "ID", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Producto ID"}, {"name": "SKU", "type": "VARCHAR(50)", "key": "UK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Código SKU único"}, {"name": "name", "type": "VARCHAR(255)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Nombre producto"}, {"name": "description", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Descripción detallada"}, {"name": "current_price", "type": "DECIMAL(10,2)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Precio actual"}, {"name": "current_stock", "type": "INT", "key": "", "null": "NO", "default": "0", "auto": "NO", "desc": "Stock disponible"}]}, "tb_reviews": {"type": "TABLE", "desc": "Tabla de entidad tb_reviews del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Reseña ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "product_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_products.ID"}, {"name": "rating", "type": "INT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Calificación (1-5)"}, {"name": "comment", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Comentario"}, {"name": "created_at", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha reseña"}]}, "tb_shippings": {"type": "TABLE", "desc": "Tabla de entidad tb_shippings del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Envío ID"}, {"name": "order_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_orders.id"}, {"name": "tracking_number", "type": "VARCHAR(50)", "key": "UK", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Número guía"}, {"name": "carrier", "type": "VARCHAR(50)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Paquetería"}, {"name": "status", "type": "VARCHAR(30)", "key": "", "null": "YES", "default": "in_transit", "auto": "NO", "desc": "Estado de envío"}, {"name": "shipped_at", "type": "DATETIME", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Fecha despacho"}, {"name": "delivered_at", "type": "DATETIME", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Fecha entrega"}]}, "tb_subcategories": {"type": "TABLE", "desc": "Tabla de entidad tb_subcategories del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Subcategoría ID"}, {"name": "category_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_categories.id"}, {"name": "name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Nombre subcategoría"}, {"name": "description", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Descripción"}]}, "tb_suppliers": {"type": "TABLE", "desc": "Tabla de entidad tb_suppliers del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Proveedor ID"}, {"name": "company_name", "type": "VARCHAR(100)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Empresa proveedor"}, {"name": "contact_name", "type": "VARCHAR(100)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Contacto"}, {"name": "email", "type": "VARCHAR(100)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Correo"}, {"name": "phone", "type": "VARCHAR(20)", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Teléfono"}, {"name": "address", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Dirección fiscal"}]}, "tb_transactions": {"type": "TABLE", "desc": "Tabla de entidad tb_transactions del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Transacción ID"}, {"name": "payment_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_payments.id"}, {"name": "transaction_code", "type": "VARCHAR(100)", "key": "UK", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Código pasarela"}, {"name": "gateway_response", "type": "TEXT", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Respuesta pasarela"}, {"name": "created_at", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha transacción"}]}, "tb_users": {"type": "TABLE", "desc": "Tabla de entidad tb_users del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Usuario ID"}, {"name": "first_name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Primer nombre"}, {"name": "last_name", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Apellidos"}, {"name": "email", "type": "VARCHAR(100)", "key": "UK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Email acceso"}, {"name": "nickname", "type": "VARCHAR(50)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Alias público"}, {"name": "password_hash", "type": "VARCHAR(255)", "key": "", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Hash contraseña"}, {"name": "status", "type": "ENUM('ACTIVE','INACTIVE','SUSPENDED')", "key": "", "null": "YES", "default": "active", "auto": "NO", "desc": "Estado cuenta"}, {"name": "created_at", "type": "TIMESTAMP", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Registro"}, {"name": "last_login", "type": "TIMESTAMP", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Último acceso"}, {"name": "updated_at", "type": "TIMESTAMP", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Modificación"}, {"name": "deleted_at", "type": "TIMESTAMP", "key": "", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Baja lógica (soft delete)"}]}, "tb_wishlist_items": {"type": "TABLE", "desc": "Tabla de entidad tb_wishlist_items del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Ítem lista ID"}, {"name": "wishlist_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_wishlists.id"}, {"name": "product_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_products.ID"}]}, "tb_wishlists": {"type": "TABLE", "desc": "Tabla de entidad tb_wishlists del esquema db_test.", "columns": [{"name": "id", "type": "INT", "key": "PK", "null": "NO", "default": "NULL", "auto": "YES", "desc": "Lista deseos ID"}, {"name": "user_id", "type": "INT", "key": "FK", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Clave Foránea -> tb_users.id"}, {"name": "name", "type": "VARCHAR(50)", "key": "", "null": "YES", "default": "Favoritos", "auto": "NO", "desc": "Nombre lista"}, {"name": "created_at", "type": "DATETIME", "key": "", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha creación"}]}};
+
+const viewsData = {
+    "vw_products_by_category": {
+        "type": "VIEW",
+        "desc": "Vista analítica de catálogo: Agrupa productos por categoría, calculando acumulados de stock y estadísticas de precio.",
+        "sql": "CREATE VIEW `vw_products_by_category` AS\nSELECT `c`.`id` AS `category_id`, `c`.`name` AS `category_name`,\nCOUNT(`p`.`ID`) AS `total_products`,\nIFNULL(SUM(`p`.`current_stock`),0) AS `total_stock`,\nIFNULL(AVG(`p`.`current_price`),0.00) AS `avg_price`,\nIFNULL(MIN(`p`.`current_price`),0.00) AS `min_price`,\nIFNULL(MAX(`p`.`current_price`),0.00) AS `max_price`\nFROM `tb_categories` `c`\nLEFT JOIN `tb_subcategories` `s` ON `c`.`id` = `s`.`category_id`\nLEFT JOIN `tb_products` `p` ON `s`.`id` = `p`.`subcategory_id`\nGROUP BY `c`.`id`, `c`.`name`;",
+        "columns": [
+            {"name": "category_id", "type": "INT", "key": "VIEW", "null": "NO", "default": "0", "auto": "NO", "desc": "ID de categoría principal"},
+            {"name": "category_name", "type": "VARCHAR(50)", "key": "VIEW", "null": "NO", "default": "NULL", "auto": "NO", "desc": "Nombre de categoría"},
+            {"name": "total_products", "type": "BIGINT", "key": "VIEW", "null": "NO", "default": "0", "auto": "NO", "desc": "Conteo total de productos"},
+            {"name": "total_stock", "type": "DECIMAL", "key": "VIEW", "null": "NO", "default": "0", "auto": "NO", "desc": "Total unidades en inventario"},
+            {"name": "avg_price", "type": "DECIMAL(10,2)", "key": "VIEW", "null": "NO", "default": "0.00", "auto": "NO", "desc": "Precio promedio"},
+            {"name": "min_price", "type": "DECIMAL(10,2)", "key": "VIEW", "null": "NO", "default": "0.00", "auto": "NO", "desc": "Precio mínimo"},
+            {"name": "max_price", "type": "DECIMAL(10,2)", "key": "VIEW", "null": "NO", "default": "0.00", "auto": "NO", "desc": "Precio máximo"}
+        ]
+    }
+};
+
+Object.keys(dbData).forEach(tbl => {
+    const vName = tbl === "tb_logs" ? "vw_traceability" : tbl.replace("tb_", "vw_traceability_");
+    const origCols = dbData[tbl].columns;
+    let vCols = origCols.map(c => ({...c, key: "VIEW", desc: `${c.desc} (Columna nativa)`}));
+    vCols.push(
+        {"name": "operation_type", "type": "ENUM('INSERT','UPDATE','DELETE')", "key": "VIEW", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Operación DML registrada en tb_logs"},
+        {"name": "user_connection", "type": "VARCHAR(100)", "key": "VIEW", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Usuario MySQL que ejecutó el cambio"},
+        {"name": "operation_date", "type": "TIMESTAMP", "key": "VIEW", "null": "YES", "default": "CURRENT_TIMESTAMP", "auto": "NO", "desc": "Fecha y hora del cambio auditado"},
+        {"name": "log_description", "type": "TEXT", "key": "VIEW", "null": "YES", "default": "NULL", "auto": "NO", "desc": "Detalle de auditoría de tb_logs"}
+    );
+
+    viewsData[vName] = {
+        "type": "VIEW",
+        "desc": `Vista de Trazabilidad: Cruza los registros de ${tbl} con la bitácora tb_logs para auditoría completa.`,
+        "sql": `CREATE VIEW \`${vName}\` AS\nSELECT t.*, l.operation_type, l.user_connection, l.operation_date, l.description AS log_description\nFROM \`${tbl}\` t\nLEFT JOIN \`tb_logs\` l ON l.table_name = '${tbl}';`,
+        "columns": vCols
+    };
+});
+
+// Generar dinámicamente los Triggers CORREGIDOS para todas las tablas
+const triggersData = {};
+Object.keys(dbData).forEach(tbl => {
+    if (tbl !== 'tb_logs') {
+        const pkCol = dbData[tbl].columns.find(c => c.key === 'PK')?.name || 'id';
+        triggersData[tbl] = [
+            {
+                "name": `trg_${tbl}_after_insert`,
+                "moment": "AFTER",
+                "event": "INSERT",
+                "code": `BEGIN\n  INSERT INTO tb_logs (table_name, operation_type, user_connection, operation_date, description, status)\n  VALUES ('${tbl}', 'INSERT', USER(), NOW(), CONCAT('INSERT auditado en ID: ', NEW.${pkCol}), 'SUCCESS');\nEND`
+            },
+            {
+                "name": `trg_${tbl}_after_update`,
+                "moment": "AFTER",
+                "event": "UPDATE",
+                "code": `BEGIN\n  INSERT INTO tb_logs (table_name, operation_type, user_connection, operation_date, description, status)\n  VALUES ('${tbl}', 'UPDATE', USER(), NOW(), CONCAT('UPDATE auditado en ID: ', NEW.${pkCol}), 'SUCCESS');\nEND`
+            },
+            {
+                "name": `trg_${tbl}_after_delete`,
+                "moment": "AFTER",
+                "event": "DELETE",
+                "code": `BEGIN\n  INSERT INTO tb_logs (table_name, operation_type, user_connection, operation_date, description, status)\n  VALUES ('${tbl}', 'DELETE', USER(), NOW(), CONCAT('DELETE auditado en ID: ', OLD.${pkCol}), 'SUCCESS');\nEND`
+            }
+        ];
+    }
+});
+
+let activeTableName = "tb_users";
+
+function getAllObjects() {
+    return { ...dbData, ...viewsData };
+}
+
+function renderSidebar() {
+    const container = document.getElementById('tableListContainer');
+    container.innerHTML = "";
+    const all = getAllObjects();
+    const sortedKeys = Object.keys(all).sort();
+    document.getElementById('sidebar-count').textContent = sortedKeys.length;
+    
+    sortedKeys.forEach(key => {
+        const itemObj = all[key];
+        const isView = itemObj.type === "VIEW";
+        const item = document.createElement('div');
+        item.className = `table-item ${key === activeTableName ? 'active' : ''}`;
+        item.onclick = () => selectTable(key);
+        
+        const icon = isView ? 'fa-eye' : 'fa-table-cells';
+        const badge = isView ? '<span class="badge badge-view me-1" style="font-size:9px;">VIEW</span>' : '';
+        
+        item.innerHTML = `<span><i class="fa-solid ${icon} me-1" style="font-size:11px;"></i> ${badge}${key}</span><span class="cols-count">${itemObj.columns.length} cols</span>`;
+        container.appendChild(item);
+    });
+}
+
+function filterSidebar() {
+    const filter = document.getElementById('searchTableInput').value.toLowerCase();
+    const container = document.getElementById('tableListContainer');
+    container.innerHTML = "";
+    const all = getAllObjects();
+    let count = 0;
+    
+    Object.keys(all).sort().forEach(key => {
+        if (key.toLowerCase().includes(filter)) {
+            count++;
+            const itemObj = all[key];
+            const isView = itemObj.type === "VIEW";
+            const item = document.createElement('div');
+            item.className = `table-item ${key === activeTableName ? 'active' : ''}`;
+            item.onclick = () => selectTable(key);
+            
+            const icon = isView ? 'fa-eye' : 'fa-table-cells';
+            const badge = isView ? '<span class="badge badge-view me-1" style="font-size:9px;">VIEW</span>' : '';
+            
+            item.innerHTML = `<span><i class="fa-solid ${icon} me-1" style="font-size:11px;"></i> ${badge}${key}</span><span class="cols-count">${itemObj.columns.length} cols</span>`;
+            container.appendChild(item);
+        }
+    });
+    document.getElementById('sidebar-count').textContent = count;
+}
+
+function selectTable(key) {
+    activeTableName = key;
+    renderSidebar();
+    renderActiveTable();
+}
+
+function renderActiveTable() {
+    const all = getAllObjects();
+    const data = all[activeTableName];
+    const isView = data.type === "VIEW";
+
+    if (isView) {
+        document.getElementById('active-table-name').innerHTML = `${activeTableName} <span class="view-tag">VIEW</span>`;
+        document.getElementById('trig-tab-label').textContent = "Consulta SQL (Definición)";
+    } else {
+        document.getElementById('active-table-name').innerHTML = `${activeTableName} <span class="engine-tag">InnoDB</span>`;
+        document.getElementById('trig-tab-label').textContent = "Triggers Auditados (3)";
+    }
+
+    document.getElementById('active-table-desc').textContent = data.desc;
+
+    const structBody = document.getElementById('columnsTableBody');
+    structBody.innerHTML = "";
+    data.columns.forEach(c => {
+        let keyBadge = "-";
+        if (c.key === 'PK') keyBadge = `<span class="badge badge-pk">PK</span>`;
+        else if (c.key === 'FK') keyBadge = `<span class="badge badge-fk">FK</span>`;
+        else if (c.key === 'UK') keyBadge = `<span class="badge badge-uk">UK</span>`;
+        else if (c.key === 'VIEW') keyBadge = `<span class="badge badge-view">VIEW</span>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><div class="col-name"><i class="fa-solid fa-columns" style="font-size:10px; color:#64748b;"></i> ${c.name}</div></td>
+            <td><span class="type-tag">${c.type}</span></td>
+            <td>${keyBadge}</td>
+            <td><span class="${c.null === 'YES' ? 'txt-yes' : 'txt-no'}">${c.null}</span></td>
+            <td><code style="color:#94a3b8; font-size:11px;">${c.default}</code></td>
+            <td><span class="${c.auto === 'YES' ? 'txt-yes' : 'txt-no'}">${c.auto}</span></td>
+            <td style="color:#9ca3af; font-size:12.5px;">${c.desc}</td>
+        `;
+        structBody.appendChild(tr);
+    });
+
+    const trigBody = document.getElementById('triggersTableBody');
+    trigBody.innerHTML = "";
+
+    if (isView) {
+        document.getElementById('th-trig-col1').textContent = "Objeto Vista";
+        document.getElementById('th-trig-col2').textContent = "Tipo";
+        document.getElementById('th-trig-col3').textContent = "Estado";
+        document.getElementById('th-trig-col4').textContent = "Código SQL de la Vista";
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><code style="color:#a7f3d0;">${activeTableName}</code></td>
+            <td><span class="badge badge-view">VIEW</span></td>
+            <td><span class="txt-yes">ACTIVA</span></td>
+            <td><div class="sql-box">${data.sql}</div></td>
+        `;
+        trigBody.appendChild(tr);
+    } else {
+        document.getElementById('th-trig-col1').textContent = "Nombre Trigger";
+        document.getElementById('th-trig-col2').textContent = "Momento";
+        document.getElementById('th-trig-col3').textContent = "Evento";
+        document.getElementById('th-trig-col4').textContent = "Código Ejecutado (Action Statement)";
+
+        const trgs = triggersData[activeTableName] || [];
+        if (trgs.length === 0) {
+            trigBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748b; padding:30px;">La tabla ${activeTableName} no cuenta con triggers directos o es la bitácora receptora (tb_logs).</td></tr>`;
+        } else {
+            trgs.forEach(t => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><code style="color:#a7f3d0;">${t.name}</code></td>
+                    <td><span class="badge badge-fk">${t.moment}</span></td>
+                    <td><span class="badge badge-uk">${t.event}</span></td>
+                    <td><div class="sql-box">${t.code}</div></td>
+                `;
+                trigBody.appendChild(tr);
+            });
+        }
+    }
+}
+
+function setMainView(mode) {
+    document.getElementById('btn-mode-dict').classList.toggle('active', mode === 'dict');
+    document.getElementById('btn-mode-erd').classList.toggle('active', mode === 'erd');
+
+    document.getElementById('dict-view').style.display = mode === 'dict' ? 'flex' : 'none';
+    document.getElementById('sidebar').style.display = mode === 'dict' ? 'flex' : 'none';
+    document.getElementById('erd-view-wrapper').style.display = mode === 'erd' ? 'flex' : 'none';
+
+    if (mode === 'erd') renderERDCards();
+}
+
+function renderERDCards() {
+    const container = document.getElementById('erd-canvas-container');
+    container.innerHTML = "";
+    const all = getAllObjects();
+
+    Object.keys(all).sort().forEach(key => {
+        const obj = all[key];
+        const isView = obj.type === "VIEW";
+        const card = document.createElement('div');
+        card.className = "erd-card";
+        let rowsHtml = "";
+        
+        obj.columns.forEach(c => {
+            let badge = c.key ? `<span class="badge badge-${c.key.toLowerCase()}">${c.key}</span>` : '';
+            rowsHtml += `<div class="erd-row"><span class="erd-col-name">${badge} ${c.name}</span><span class="erd-col-type">${c.type}</span></div>`;
+        });
+
+        const headerIcon = isView ? 'fa-eye' : 'fa-table';
+        const headerBadge = isView ? '<span class="badge badge-view">VIEW</span>' : '';
+
+        card.innerHTML = `<div class="erd-card-header"><span><i class="fa-solid ${headerIcon} me-1"></i> ${key}</span>${headerBadge}</div><div class="erd-card-body">${rowsHtml}</div>`;
+        container.appendChild(card);
+    });
+}
+
+function setSubView(sub) {
+    document.getElementById('btn-sub-struct').classList.toggle('active', sub === 'struct');
+    document.getElementById('btn-sub-trig').classList.toggle('active', sub === 'trig');
+    document.getElementById('subview-struct').style.display = sub === 'struct' ? 'block' : 'none';
+    document.getElementById('subview-trig').style.display = sub === 'trig' ? 'block' : 'none';
+}
+
+renderSidebar();
+renderActiveTable();
+</script>
+</body>
+</html>
