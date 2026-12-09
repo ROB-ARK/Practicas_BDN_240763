@@ -1,0 +1,372 @@
+{
+  "evento": "Segundo Congreso Internacional NEXT UTXJ 2026",
+  "institucion": "Universidad Tecnológica de Xicotepec de Juárez",
+  "periodo": "23 al 27 de noviembre de 2026",
+  "estudiante": {
+    "nombre": "Héctor Morales Soto",
+    "matricula": "240763",
+    "programa": "Ingeniería en Tecnologías de la Información e Innovación Digital",
+    "area": "Tecnologías de la Información"
+  },
+  "compromiso_general": "Integrar de manera sistemática la ingeniería de prompts estructurados, la verificación automatizada de casos borde, la observabilidad de métricas/logs y los controles de seguridad web en mis proyectos de software y bases de datos, documentando cada hallazgo en mi repositorio de GitHub.",
+  "actividades": [
+    {
+      "id": 1,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 09:00 - 10:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "De las Palabras a la Inteligencia Artificial: PLN en Español",
+      "speaker": "Dr. Víctor Giovanni Morales Trujillo",
+      "conclusion": "Me queda claro que el procesamiento del lenguaje natural en español exige comprender el contexto cultural, regional y semántico, no solo traducir modelos entrenados en inglés.",
+      "interest": "Me llamó mucho la atención la diversidad lingüística del español en México, la evolución de los modelos de lenguaje y los retos de construir corpora representativos.",
+      "goal": "Voy a diseñar y probar un flujo de procesamiento de texto en español cuidando limpieza, tokenización y evaluación semántica en mis próximos proyectos.",
+      "folder": "../23-11-2026/Conferencia_1_PLN_Espanol/",
+      "evidences": [
+        "240763_Hector_Morales_Soto_PLN_Espanol.jpg"
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 10:00 - 11:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa",
+      "speaker": "Dra. Yenny Villuendas-Rey",
+      "conclusion": "Entendí que cuando la IA apoya decisiones sensibles en áreas como la salud, el diseño ético, la transparencia y la calidad de los datos son tan importantes como la precisión técnica.",
+      "interest": "Me pareció muy relevante el impacto real de los sistemas automatizados en la equidad de diagnóstico y la necesidad de auditar sesgos antes de llevar un modelo a producción.",
+      "goal": "Voy a revisar de forma explícita los criterios de validación, posibles sesgos y trazabilidad de datos en cada proyecto de analítica o IA que desarrolle.",
+      "folder": "../23-11-2026/Conferencia_2_IA_Responsable/",
+      "evidences": []
+    },
+    {
+      "id": 3,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 11:00 - 12:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás",
+      "speaker": "Mtra. Erika Vilches González",
+      "conclusion": "Comprendí que aunque el sector tecnológico atraviesa cambios exigentes en contratación, los perfiles con bases sólidas, criterio crítico y dominio práctico de herramientas de IA siguen teniendo alta demanda.",
+      "interest": "Me resultó muy útil la lectura crítica de las cifras laborales más allá de titulares alarmistas y el uso de agentes y LLMs como multiplicadores de productividad.",
+      "goal": "Voy a integrar LLMs en mi flujo de desarrollo como apoyo para estructurar pruebas, revisar código y documentar, manteniendo siempre mi propio criterio técnico.",
+      "folder": "../23-11-2026/Conferencia_3_IA_LLMs_Agentes/",
+      "evidences": [
+        "240763_Hector_Morales_Soto_IA_LLMs_Agentes.jpg"
+      ]
+    },
+    {
+      "id": 4,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 13:00 - 14:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "Hackeando Mentes: La ingeniería Social y su impacto en México",
+      "speaker": "MGTI. Ricardo Luis Ignacio Sánchez",
+      "conclusion": "Me quedó claro que muchos incidentes de seguridad no dependen de explotar una falla técnica compleja, sino de manipular la confianza humana mediante urgencia o suplantación.",
+      "interest": "Me interesó bastante cómo se aplican los principios de persuasión (autoridad, escasez y urgencia) en ataques de phishing y vishing, así como los casos reales analizados.",
+      "goal": "Voy a aplicar listas de verificación y validaciones de identidad antes de compartir credenciales, archivos o accesos, tanto en mis proyectos como en mi entorno diario.",
+      "folder": "../23-11-2026/Conferencia_4_Ingenieria_Social/",
+      "evidences": [
+        "240763_Hector_Morales_Soto_Ingenieria_Social_1.jpg",
+        "240763_Hector_Morales_Soto_Ingenieria_Social_2.jpg"
+      ]
+    },
+    {
+      "id": 5,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 14:00 - 15:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable",
+      "speaker": "Dr. Héctor Manuel Pérez Urbina",
+      "conclusion": "Escuchar experiencias directas de la industria y el emprendimiento me ayudó a aterrizar cómo se toman decisiones reales de arquitectura, producto y carrera profesional.",
+      "interest": "Me llamó la atención el contraste entre lo que vemos en la formación académica y los retos prácticos de escalar software, trabajar en equipo y mantener aprendizaje continuo.",
+      "goal": "Voy a documentar criterios clave sobre arquitectura, calidad y ética profesional para aplicarlos en mis proyectos integradores y portafolio.",
+      "folder": "../23-11-2026/Conferencia_5_AMA_ExGoogler/",
+      "evidences": [
+        "240763_Hector_Morales_Soto_AMA_ExGoogler.jpg"
+      ]
+    },
+    {
+      "id": 6,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 15:00 - 16:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "IA en entornos de desarrollo reales",
+      "speaker": "Ing. Irving Jahir Ramírez Flores",
+      "conclusion": "Aprendí que llevar la IA a entornos reales de desarrollo implica ir mucho más allá de un prototipo: se requiere control de calidad, pruebas, seguridad y mantenibilidad.",
+      "interest": "Me parecieron muy valiosas las recomendaciones prácticas sobre cómo combinar herramientas de asistencia con revisión humana estricta en equipos de software reales.",
+      "goal": "Voy a reforzar mi disciplina de trabajo colaborativo, documentación y validación de código generado o asistido por IA.",
+      "folder": "../23-11-2026/Conferencia_6_IA_Desarrollo_Real/",
+      "evidences": [
+        "240763_Hector_Morales_Soto_IA_Desarrollo_Real_1.jpg",
+        "240763_Hector_Morales_Soto_IA_Desarrollo_Real_2.jpg",
+        "240763_Hector_Morales_Soto_IA_Desarrollo_Real_3.jpg"
+      ]
+    },
+    {
+      "id": 7,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 16:00 - 17:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration",
+      "speaker": "Mtro. Alexander Agudelo Cárdenas",
+      "conclusion": "Vi cómo combinar comandos en lenguaje natural, aprendizaje por demostración y navegación multimodal permite que un robot ejecute tareas complejas de manera más intuitiva.",
+      "interest": "Me pareció muy interesante la arquitectura desacoplada entre el módulo de lenguaje natural, la política de decisión y el control de navegación.",
+      "goal": "Voy a aplicar esta misma mentalidad de desacoplamiento modular cuando integre componentes de IA en mis propias aplicaciones.",
+      "folder": "../23-11-2026/Conferencia_7_Robot_Navigation/",
+      "evidences": []
+    },
+    {
+      "id": 8,
+      "date": "2026-11-23",
+      "dateLabel": "Lunes 23 Nov · 17:00 - 18:00",
+      "type": "Conferencia",
+      "place": "Modalidad Virtual (Zoom)",
+      "title": "Análisis de datos para la toma de decisiones estratégicas",
+      "speaker": "Dra. Lesly Katherin Herrera Riveros",
+      "conclusion": "Comprendí que analizar datos estratégicamente no consiste solo en resumir el pasado, sino en proyectar escenarios futuros y respaldar decisiones con evidencia.",
+      "interest": "Me llamó la atención el análisis de escenarios (¿qué pasa si...?), la gestión de incertidumbre y la forma de traducir métricas técnicas en decisiones claras.",
+      "goal": "Voy a acompañar mis reportes o análisis de datos con supuestos explícitos, escenarios comparativos y conclusiones accionables.",
+      "folder": "../23-11-2026/Conferencia_8_Analisis_Datos/",
+      "evidences": [
+        "240763_Hector_Morales_Soto_Analisis_Datos_1.jpg",
+        "240763_Hector_Morales_Soto_Analisis_Datos_2.jpg",
+        "240763_Hector_Morales_Soto_Analisis_Datos_3.jpg"
+      ]
+    },
+    {
+      "id": 9,
+      "date": "2026-11-25",
+      "dateLabel": "Miércoles 25 Nov · 09:00 - 09:50",
+      "type": "Conferencia",
+      "place": "Centro Cultural Xicotepec",
+      "title": "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales",
+      "speaker": "Dr. Juan Carlos González Islas",
+      "conclusion": "Me pareció muy interesante la intersección entre inteligencia artificial, captura de movimiento y modelado biomecánico para detectar patrones clínicos con precisión.",
+      "interest": "Me llamó la atención cómo los entornos virtuales y modelos computacionales complementan el análisis físico de la marcha humana.",
+      "goal": "Voy a explorar cómo se estructuran y procesan series de datos sensoriales para reconocimiento de patrones en proyectos de IA.",
+      "folder": "../25-11-2026/Conferencia_1_Marcha_Humana/",
+      "evidences": []
+    },
+    {
+      "id": 10,
+      "date": "2026-11-25",
+      "dateLabel": "Miércoles 25 Nov · 09:50 - 10:40",
+      "type": "Conferencia",
+      "place": "Centro Cultural Xicotepec",
+      "title": "Estado Actual de la Inteligencia Artificial",
+      "speaker": "Dr. Félix Agustín Castro Espinoza",
+      "conclusion": "Reforcé la idea de que la IA es una disciplina científica y computacional rigurosa, no magia, y su éxito depende de formular bien el problema y elegir el enfoque adecuado.",
+      "interest": "Me quedó muy clara la distinción entre qué es y qué no es la IA, el papel de la representación del conocimiento y las limitaciones reales de los modelos actuales.",
+      "goal": "Voy a evaluar siempre si un problema requiere realmente un modelo de IA o si se resuelve mejor con lógica determinista y estructuras de datos bien diseñadas.",
+      "folder": "../25-11-2026/Conferencia_2_Estado_Actual_IA/",
+      "evidences": [
+        "240763_Estado_Actual_IA_1.jpg",
+        "240763_Estado_Actual_IA_2.jpg",
+        "240763_Estado_Actual_IA_3.jpg"
+      ]
+    },
+    {
+      "id": 11,
+      "date": "2026-11-25",
+      "dateLabel": "Miércoles 25 Nov · 10:40 - 11:30",
+      "type": "Conferencia",
+      "place": "Centro Cultural Xicotepec",
+      "title": "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial",
+      "speaker": "Ing. Sergio Cruz Molina",
+      "conclusion": "Entendí que la seguridad informática evoluciona desde proteger la infraestructura básica hasta anticipar amenazas en ecosistemas interconectados y servicios en la nube.",
+      "interest": "Me gustaron las tres etapas profesionales que planteó el ponente (Conectar, Proteger y Evolucionar) y la importancia de diseñar sistemas seguros desde el inicio.",
+      "goal": "Voy a auditar controles de acceso, configuraciones expuestas y sanitización de entradas en mis aplicaciones web y bases de datos.",
+      "folder": "../25-11-2026/Conferencia_3_Seguridad_Informatica/",
+      "evidences": [
+        "240763_Seguridad_Informatica.jpg"
+      ]
+    },
+    {
+      "id": 12,
+      "date": "2026-11-25",
+      "dateLabel": "Miércoles 25 Nov · 12:00 - 12:50",
+      "type": "Conferencia",
+      "place": "Centro Cultural Xicotepec",
+      "title": "Machine Learning: aplicaciones en la salud",
+      "speaker": "Dra. Abril Valeria Uriarte Arcia",
+      "conclusion": "Confirmé que el aprendizaje automático aplicado al sector salud permite detectar patrones tempranos y apoyar diagnósticos siempre que los datos estén bien curados y validados.",
+      "interest": "Me llamó la atención la selección adecuada de características clínicas, el balanceo de clases y la interpretabilidad de los resultados para el personal médico.",
+      "goal": "Voy a aplicar métricas de evaluación rigurosas (precisión, exhaustividad y matrices de confusión) en lugar de confiar únicamente en la exactitud global.",
+      "folder": "../25-11-2026/Conferencia_4_ML_Salud/",
+      "evidences": []
+    },
+    {
+      "id": 13,
+      "date": "2026-11-25",
+      "dateLabel": "Miércoles 25 Nov · 12:50 - 13:40",
+      "type": "Conferencia",
+      "place": "Centro Cultural Xicotepec",
+      "title": "La transición hacia el diagnóstico Médico Aumentado por IA",
+      "speaker": "Dr. Antonio Alarcón Paredes",
+      "conclusion": "Me quedó claro que la inteligencia artificial no sustituye al especialista de la salud, sino que potencia su criterio clínico mediante herramientas de diagnóstico aumentado.",
+      "interest": "Me pareció muy acertado el enfoque de inteligencia aumentada donde la colaboración humano-máquina reduce errores y agiliza la atención.",
+      "goal": "Voy a diseñar las salidas de mis modelos pensando en que sean explicables y útiles para quien toma la decisión final.",
+      "folder": "../25-11-2026/Conferencia_5_Diagnostico_Aumentado/",
+      "evidences": []
+    },
+    {
+      "id": 14,
+      "date": "2026-11-26",
+      "dateLabel": "Jueves 26 Nov · 08:00 y 11:00",
+      "type": "Taller",
+      "place": "Laboratorio de Cómputo 1 · TI (PC 23)",
+      "title": "Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Sesiones 1 y 2)",
+      "speaker": "M. en C. Alan Carlos Curiel Consuelos · M. en C. Antonello Garibaldi Rodríguez · D. en C. Emmanuel Alejandro Ruiz Fonseca (CIC-IPN)",
+      "conclusion": "En este taller comprobé que programar con LLMs es mucho más fiable cuando se estructuran prompts claros, se definen restricciones y se validan los resultados.",
+      "interest": "Me resultaron muy útiles las plantillas de diseño paso a paso, los ejercicios con errores intencionales y la comparación de respuestas entre distintos modelos.",
+      "goal": "Voy a estandarizar mis prompts técnicos incluyendo contexto, casos borde explícitos y criterios de verificación antes de integrar código.",
+      "folder": "../26-11-2026/Taller_1_Prompts_LLMs_Python/",
+      "evidences": []
+    },
+    {
+      "id": 15,
+      "date": "2026-11-26",
+      "dateLabel": "Jueves 26 Nov · 09:00 - 10:00",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "Construyendo tu ventaja desde cero",
+      "speaker": "Adolfo Lazzari",
+      "conclusion": "Aprendí que construir una ventaja competitiva desde cero depende de la constancia, la ejecución diaria y la capacidad de convertir ideas en resultados medibles.",
+      "interest": "Me motivó mucho el enfoque práctico para avanzar sin esperar condiciones ideales y aprender rápido a partir de la retroalimentación real.",
+      "goal": "Voy a mantener un plan semanal de avance técnico con entregables verificables en mi portafolio de desarrollo.",
+      "folder": "../26-11-2026/Conferencia_1_Ventaja_Desde_Cero/",
+      "evidences": []
+    },
+    {
+      "id": 16,
+      "date": "2026-11-26",
+      "dateLabel": "Jueves 26 Nov · 14:00 - 18:00",
+      "type": "Taller",
+      "place": "Laboratorio de Cómputo 1 · TI (PC 15)",
+      "title": "Houston, tenemos un bug: pruebas automatizadas y observabilidad en una app real (Caso de uso OrbitaKids)",
+      "speaker": "Ing. René Jesús Nochebuena Guerrero",
+      "conclusion": "Con este taller comprendí que probar una aplicación real bajo condiciones de uso y observar su comportamiento completo revela fallos que pasan desapercibidos al programar.",
+      "interest": "Me pareció excelente ver el recorrido completo de una petición (Navegador → Túnel → API → Base de datos) junto con métricas de observabilidad y pruebas automatizadas.",
+      "goal": "Voy a incorporar pruebas automatizadas de flujos críticos con Playwright y monitoreo básico de errores en mis proyectos web.",
+      "folder": "../26-11-2026/Taller_2_Houston_Tenemos_Un_Bug/",
+      "evidences": [
+        "240763_Taller_OrbitaKids_1.jpg",
+        "240763_Taller_OrbitaKids_2.jpg",
+        "240763_Taller_OrbitaKids_3.jpg",
+        "240763_Taller_OrbitaKids_4.jpg",
+        "240763_Taller_OrbitaKids_5.jpg",
+        "240763_Taller_OrbitaKids_6.jpg",
+        "240763_Taller_OrbitaKids_7.jpg",
+        "240763_Taller_OrbitaKids_8.jpg"
+      ]
+    },
+    {
+      "id": 17,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 09:00 - 10:30",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "EL FRENÓN",
+      "speaker": "Duilio Jared Carrillo González",
+      "conclusion": "Reflexioné sobre cómo la disciplina, la resiliencia y saber hacer una pausa a tiempo permiten corregir el rumbo antes de cometer errores costosos.",
+      "interest": "Me pareció muy valioso el enfoque sobre cómo gestionar momentos críticos, recalibrar metas y mantener la constancia en etapas exigentes.",
+      "goal": "Voy a establecer revisiones periódicas en mis proyectos y estudios para detectar bloqueos a tiempo y evitar sobrecarga.",
+      "folder": "../27-11-2026/Conferencia_1_El_Frenon/",
+      "evidences": [
+        "240763_El_Frenon.jpg"
+      ]
+    },
+    {
+      "id": 18,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 10:30 - 11:10",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "¿IA-tú sabes?",
+      "speaker": "L.S.C.A. Raúl Eduardo González Argote",
+      "conclusion": "Reforcé la importancia de comprender los fundamentos y alcances reales de la inteligencia artificial para aprovecharla con criterio y responsabilidad.",
+      "interest": "Me interesó el panorama actual de adopción de IA en organizaciones y las habilidades clave que necesitamos desarrollar como futuros ingenieros en TI.",
+      "goal": "Voy a seguir fortaleciendo mis bases de programación, datos y algoritmos para integrar soluciones de IA con verdadero valor.",
+      "folder": "../27-11-2026/Conferencia_2_IA_Tu_Sabes/",
+      "evidences": []
+    },
+    {
+      "id": 19,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 11:10 - 12:45",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA",
+      "speaker": "Ing. Fernando Alberto Aguilar Cano",
+      "conclusion": "Me quedó claro que los asistentes basados en IA transforman la forma en que aprendemos y programamos, siempre que se usen para razonar y no para copiar sin entender.",
+      "interest": "Me pareció muy relevante el análisis sobre el impacto de los copilotos de código en la formación universitaria y las buenas prácticas para aprovecharlos.",
+      "goal": "Voy a utilizar herramientas de asistencia de código para contrastar soluciones y depurar más rápido, asegurando que comprendo cada línea que implemento.",
+      "folder": "../27-11-2026/Conferencia_3_Copilotos_En_El_Aula/",
+      "evidences": [
+        "240763_Copilotos_En_El_Aula.jpg"
+      ]
+    },
+    {
+      "id": 20,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 12:45 - 13:30",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "¿De qué escuela vienes?",
+      "speaker": "I.T.I.C. Rodolfo J. Cuevas Cabrera",
+      "conclusion": "Comprendí que el origen institucional es solo el punto de partida; lo que realmente marca la diferencia es la preparación continua, la ética y el desempeño profesional.",
+      "interest": "Me motivó el llamado a respaldar nuestra formación con compromiso, iniciativa propia y orgullo por el trabajo bien hecho.",
+      "goal": "Voy a representar mi formación en la UTXJ con rigor técnico, responsabilidad y mejora constante en cada proyecto que emprenda.",
+      "folder": "../27-11-2026/Conferencia_4_De_Que_Escuela_Vienes/",
+      "evidences": []
+    },
+    {
+      "id": 21,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 13:30 - 14:15",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "Del Código al Dato: Construyendo la Tecnología del Futuro",
+      "speaker": "Ing. Uriel Arturo Leal Romero",
+      "conclusion": "Entendí que el desarrollo de software moderno gira alrededor del ciclo de vida del dato: cómo se modela, se valida, se consulta y se transforma en valor.",
+      "interest": "Me llamó mucho la atención la transición de escribir código aislado hacia diseñar arquitecturas centradas en integridad, rendimiento y observabilidad de datos.",
+      "goal": "Voy a cuidar el modelado, la integridad y la trazabilidad de las bases de datos desde la etapa inicial de mis sistemas.",
+      "folder": "../27-11-2026/Conferencia_5_Del_Codigo_Al_Dato/",
+      "evidences": []
+    },
+    {
+      "id": 22,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 14:15 - 15:00",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "Más Allá del Producto: Personas, Procesos e Innovación",
+      "speaker": "I.T.I.C. Edith Calva Pacheco",
+      "conclusion": "Aprendí que una solución tecnológica exitosa requiere alinear personas, procesos e innovación, evitando construir software desconectado de la operación real.",
+      "interest": "Me resultó muy interesante la integración entre empatía con el usuario, definición clara de procesos y mejora continua de productos digitales.",
+      "goal": "Voy a validar los flujos de usuario y procesos operativos antes de escribir código, asegurándome de resolver necesidades reales.",
+      "folder": "../27-11-2026/Conferencia_6_Mas_Alla_Del_Producto/",
+      "evidences": []
+    },
+    {
+      "id": 23,
+      "date": "2026-11-27",
+      "dateLabel": "Viernes 27 Nov · 15:00 - 15:45",
+      "type": "Conferencia",
+      "place": "Cancha Techada UTXJ",
+      "title": "Ecosistemas Digitales",
+      "speaker": "M.B.A. Perla Salcedo Sánchez",
+      "conclusion": "Comprendí que las soluciones tecnológicas actuales no operan aisladas, sino dentro de ecosistemas digitales conectados mediante APIs, estándares e integración de servicios.",
+      "interest": "Me pareció muy claro cómo se articulan los distintos actores y servicios de un ecosistema digital para escalar servicios con eficiencia.",
+      "goal": "Voy a diseñar mis futuros desarrollos pensando en su interoperabilidad, escalabilidad e integración limpia con otros servicios.",
+      "folder": "../27-11-2026/Conferencia_7_Ecosistemas_Digitales/",
+      "evidences": []
+    }
+  ]
+}
